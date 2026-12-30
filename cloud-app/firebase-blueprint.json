@@ -1,0 +1,91 @@
+{
+  "entities": {
+    "ApiKey": {
+      "title": "API Key",
+      "description": "API client metadata visible to its owner; raw keys and SHA-256 hashes are stored server-side only.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique client UUID", "maxLength": 64 },
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the owner", "maxLength": 128 },
+        "name": { "type": "string", "description": "Display name of the API client", "maxLength": 80 },
+        "priority": { "type": "string", "description": "Load shedding priority tier", "pattern": "^(LOW|NORMAL|HIGH)$" },
+        "capacity": { "type": "number", "description": "Token bucket maximum burst size (>= 1)" },
+        "refillRate": { "type": "number", "description": "Token bucket refill rate per second (> 0)" },
+        "enabled": { "type": "boolean", "description": "Whether the key accepts traffic" },
+        "createdAt": { "type": "string", "description": "ISO timestamp of creation", "maxLength": 64 }
+      },
+      "required": ["id", "ownerId", "name", "priority", "capacity", "refillRate", "enabled", "createdAt"]
+    },
+    "ApiKeyHash": {
+      "title": "API Key Hash Lookup",
+      "description": "Server-only SHA-256 lookup record mapping hashed API keys to client policy.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 80 },
+        "priority": { "type": "string", "pattern": "^(LOW|NORMAL|HIGH)$" },
+        "capacity": { "type": "number" },
+        "refillRate": { "type": "number" },
+        "enabled": { "type": "boolean" }
+      },
+      "required": ["id", "ownerId", "name", "priority", "capacity", "refillRate", "enabled"]
+    },
+    "RateLimitBucket": {
+      "title": "Token Bucket State",
+      "description": "Server-only distributed token bucket state updated atomically in transactions.",
+      "type": "object",
+      "properties": {
+        "tokens": { "type": "number" },
+        "ts": { "type": "number" }
+      },
+      "required": ["tokens", "ts"]
+    },
+    "SheddingConfig": {
+      "title": "Load Shedding Configuration",
+      "description": "Global concurrency and latency threshold configuration.",
+      "type": "object",
+      "properties": {
+        "maxInFlight": { "type": "number" },
+        "latencyThresholdMs": { "type": "number" }
+      },
+      "required": ["maxInFlight", "latencyThresholdMs"]
+    },
+    "MinuteStats": {
+      "title": "Per-Minute Traffic Statistics",
+      "description": "Aggregate request counters grouped by UTC epoch minute.",
+      "type": "object",
+      "properties": {
+        "minute": { "type": "number" },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "allowed": { "type": "number" },
+        "limited": { "type": "number" },
+        "shed": { "type": "number" },
+        "errors": { "type": "number" }
+      },
+      "required": ["minute", "timestamp", "allowed", "limited", "shed", "errors"]
+    }
+  },
+  "firestore": {
+    "/apiKeys/{keyId}": {
+      "schema": "ApiKey",
+      "description": "Client key metadata readable by its owner; written by the gateway backend."
+    },
+    "/apiKeyHashes/{sha256}": {
+      "schema": "ApiKeyHash",
+      "description": "Server-only hashed key policy index."
+    },
+    "/buckets/{keyId}": {
+      "schema": "RateLimitBucket",
+      "description": "Server-only token bucket state."
+    },
+    "/config/{docId}": {
+      "schema": "SheddingConfig",
+      "description": "Gateway load shedding config readable by signed-in users; written by admin backend."
+    },
+    "/stats/{epochMinute}": {
+      "schema": "MinuteStats",
+      "description": "Aggregate traffic counters readable by signed-in users; written by gateway backend."
+    }
+  }
+}

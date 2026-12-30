@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "zesty-sensor-pdrm3",
+    "production": "zesty-sensor-pdrm3"
+  }
+}

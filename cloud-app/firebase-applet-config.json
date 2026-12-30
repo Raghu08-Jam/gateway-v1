@@ -1,0 +1,11 @@
+{
+  "apiKey": "AIzaSyDgzVlkl6ZwMlbLjuf-b6066AUE5mtS_rI",
+  "appId": "1:509588770526:web:c82723c06027ac6d463c4f",
+  "authDomain": "zesty-sensor-pdrm3.firebaseapp.com",
+  "messagingSenderId": "509588770526",
+  "projectId": "zesty-sensor-pdrm3",
+  "projectNumber": "509588770526",
+  "storageBucket": "zesty-sensor-pdrm3.firebasestorage.app",
+  "version": "2",
+  "firestoreDatabaseId": "gateway-v1-db"
+}
