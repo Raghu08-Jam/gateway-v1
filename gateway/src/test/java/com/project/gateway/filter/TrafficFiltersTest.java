@@ -83,7 +83,8 @@ class TrafficFiltersTest {
 
         assertThat(exchange.getResponse().getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
         assertThat(exchange.getResponse().getHeaders().getFirst("Retry-After")).isEqualTo("2");
-        assertThat(exchange.getAttribute(RateLimitFilter.ATTR_RATE_LIMITED)).isEqualTo(Boolean.TRUE);
+        Boolean rateLimited = exchange.getAttribute(RateLimitFilter.ATTR_RATE_LIMITED);
+        assertThat(rateLimited).isTrue();
         verify(statsService).recordLimited();
         verify(chain, never()).filter(exchange);
     }
