@@ -94,3 +94,5 @@ k6 run -e BASE_URL=http://localhost -e LOW_KEY=<low> -e HIGH_KEY=<high> load-tes
 - In-flight counter is tracked per gateway instance.
 - Route changes require redeploying `application.yml`.
 - Thresholds are tuned manually (no adaptive concurrency controller yet).
+
+Fixes for these known limitations will be introduced in **v2**, which requires more time to build and test.
