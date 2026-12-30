@@ -15,10 +15,6 @@ import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 import reactor.core.publisher.SignalType;
 
-/**
- * Filter 2: Memory-only priority-based load shedding running ahead of rate limiting
- * so an overloaded gateway does minimal work per rejected request.
- */
 @Component
 public class LoadSheddingFilter implements GlobalFilter, Ordered {
 

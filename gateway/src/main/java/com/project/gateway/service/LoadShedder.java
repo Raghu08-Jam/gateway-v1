@@ -36,9 +36,6 @@ public class LoadShedder {
                 new SheddingConfig(defaultMaxInFlight, defaultLatencyThresholdMs));
     }
 
-    /**
-     * Atomically reserves an in-flight slot if current concurrency is below the priority limit.
-     */
     public boolean tryAcquire(Priority priority) {
         int limit = limitFor(priority);
         while (true) {

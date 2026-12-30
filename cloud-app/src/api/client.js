@@ -25,7 +25,7 @@ async function adminRequest(path, options = {}) {
       if (data?.message) message = data.message;
       else if (data?.error) message = data.error;
     } catch {
-      // keep fallback
+
     }
     throw new Error(message);
   }

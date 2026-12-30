@@ -28,8 +28,7 @@ const app = express();
 app.disable('x-powered-by');
 app.use(express.json({ limit: '64kb' }));
 
-// In-memory state (mirrors Spring Boot Gateway filters)
-const keyCache = new Map(); // sha256 -> { value, expiresAt }
+const keyCache = new Map();
 let sheddingConfig = { ...DEFAULT_SHEDDING };
 let sheddingConfigLoadedAt = 0;
 let inFlight = 0;
@@ -211,7 +210,6 @@ function validateKeyPayload(body, requireEnabled) {
   };
 }
 
-// Verify Firebase ID token for /admin/** routes
 async function requireAuth(req, res, next) {
   const header = req.get('Authorization') || '';
   if (!header.startsWith('Bearer ')) {
@@ -229,12 +227,10 @@ async function requireAuth(req, res, next) {
   }
 }
 
-// Public health endpoint
 app.get('/healthz', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
-// Public live snapshot for dashboard landing view (non-sensitive aggregate counters only)
 app.get('/api/status', async (_req, res) => {
   await refreshSheddingConfig(false);
   const effectiveMaxInFlight = getEffectiveMaxInFlight();
@@ -252,14 +248,12 @@ app.get('/api/status', async (_req, res) => {
   });
 });
 
-// Gateway pipeline: /api/demo/*
 app.use('/api/demo', async (req, res) => {
   const rawKey = req.get('X-API-Key');
   if (!rawKey || !rawKey.trim()) {
     return res.status(401).json({ status: 401, error: 'Unauthorized', message: 'Missing X-API-Key header' });
   }
 
-  // 1. API Key Filter
   let client;
   try {
     const resolved = await lookupApiKey(rawKey);
@@ -282,7 +276,6 @@ app.use('/api/demo', async (req, res) => {
     return res.status(401).json({ status: 401, error: 'Unauthorized', message: 'API key is disabled' });
   }
 
-  // 2. Load Shedding Filter (memory-only before rate limiting)
   await refreshSheddingConfig(false);
   const priorityLimit = limitForPriority(client.priority);
   if (inFlight >= priorityLimit) {
@@ -318,7 +311,6 @@ app.use('/api/demo', async (req, res) => {
   res.on('finish', () => finalize(false));
   res.on('close', () => finalize(!res.writableEnded));
 
-  // 3. Rate Limit Filter (atomic token bucket)
   const decision = await checkTokenBucket(client);
   res.set('X-RateLimit-Limit', String(client.capacity));
   res.set('X-RateLimit-Remaining', String(decision.remainingTokens));
@@ -337,7 +329,6 @@ app.use('/api/demo', async (req, res) => {
     });
   }
 
-  // 4. Built-in demo backend routes (/fast, /slow, /fail)
   if (req.path === '/fast') {
     return res.json({
       endpoint: 'fast',
@@ -383,7 +374,6 @@ app.use('/api/demo', async (req, res) => {
   });
 });
 
-// Admin API (Firebase Auth ID token required)
 app.get('/admin/live', requireAuth, async (req, res) => {
   await refreshSheddingConfig(false);
   res.json({
@@ -615,7 +605,6 @@ app.put('/admin/config/shedding', requireAuth, async (req, res) => {
   }
 });
 
-// Serve built React SPA
 const distDir = path.join(__dirname, 'dist');
 app.use(express.static(distDir));
 app.get('/{*splat}', (_req, res) => {

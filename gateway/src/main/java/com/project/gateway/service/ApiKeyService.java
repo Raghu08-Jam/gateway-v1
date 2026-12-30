@@ -64,10 +64,6 @@ public class ApiKeyService {
         }
     }
 
-    /**
-     * Looks up a raw API key via a 30s in-memory Caffeine cache backed by Redis.
-     * Throws {@link AuthStoreUnavailableException} when Redis fails for an uncached key.
-     */
     public Mono<Optional<ApiClient>> findByRawKey(String rawKey) {
         if (rawKey == null || rawKey.isBlank()) {
             return Mono.just(Optional.empty());

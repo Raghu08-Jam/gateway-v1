@@ -11,10 +11,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
-/**
- * Filter 1: Authenticates {@code X-API-Key} using SHA-256 hash lookup backed by a 30s cache.
- * Priority is always loaded from the server-side record, never from client headers.
- */
 @Component
 public class ApiKeyFilter implements GlobalFilter, Ordered {
 

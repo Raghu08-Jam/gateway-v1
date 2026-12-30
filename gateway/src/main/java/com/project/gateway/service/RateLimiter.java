@@ -31,10 +31,6 @@ public class RateLimiter {
         this.tokenBucketScript = tokenBucketScript;
     }
 
-    /**
-     * Atomically consumes one token from the client's Redis bucket.
-     * Fails open if Redis is unavailable or exceeds the 100 ms timeout.
-     */
     public Mono<RateLimitDecision> check(ApiClient client) {
         String key = BUCKET_PREFIX + client.id();
         List<String> keys = List.of(key);

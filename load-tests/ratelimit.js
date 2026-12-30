@@ -27,7 +27,6 @@ export const options = {
 export default function () {
   const headers = { 'X-API-Key': API_KEY };
 
-  // Phase 1: send 30 quick requests against a capacity=10, refill=1/s bucket
   for (let i = 0; i < 30; i++) {
     const res = http.get(`${BASE_URL}/api/demo/fast`, { headers });
     if (res.status === 200) okCount.add(1);
@@ -38,7 +37,6 @@ export default function () {
     });
   }
 
-  // Phase 2: wait 5 seconds for ~5 tokens to refill and retry 10 requests
   sleep(5);
   for (let i = 0; i < 10; i++) {
     const res = http.get(`${BASE_URL}/api/demo/fast`, { headers });

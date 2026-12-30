@@ -1,4 +1,3 @@
--- KEYS[1] = bucket:{clientId}  ARGV[1] = capacity  ARGV[2] = refill per second
 local capacity = tonumber(ARGV[1])
 local rate = tonumber(ARGV[2])
 local t = redis.call('TIME')

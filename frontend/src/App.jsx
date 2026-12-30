@@ -19,7 +19,7 @@ function readHashRoute() {
 }
 
 export default function App() {
-  // Credentials live only in React memory (never persisted to storage)
+
   const [credentials, setCredentials] = useState(null);
   const [page, setPage] = useState(readHashRoute);
 

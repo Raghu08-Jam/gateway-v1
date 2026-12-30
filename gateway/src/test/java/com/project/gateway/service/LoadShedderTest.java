@@ -20,7 +20,7 @@ class LoadShedderTest {
 
     @Test
     void enforcesPriorityThresholds() {
-        // maxInFlight=10 => LOW: 6, NORMAL: 8, HIGH: 10
+
         assertThat(loadShedder.limitFor(Priority.LOW)).isEqualTo(6);
         assertThat(loadShedder.limitFor(Priority.NORMAL)).isEqualTo(8);
         assertThat(loadShedder.limitFor(Priority.HIGH)).isEqualTo(10);
@@ -45,7 +45,7 @@ class LoadShedderTest {
 
     @Test
     void halvesEffectiveMaxInFlightWhenLatencyExceedsThreshold() {
-        // Push EWMA above 1000ms
+
         for (int i = 0; i < 40; i++) {
             loadShedder.recordLatency(2000);
         }
@@ -53,7 +53,6 @@ class LoadShedderTest {
         assertThat(loadShedder.getEffectiveMaxInFlight()).isEqualTo(5);
         assertThat(loadShedder.limitFor(Priority.LOW)).isEqualTo(3);
 
-        // Recover below threshold
         for (int i = 0; i < 40; i++) {
             loadShedder.recordLatency(50);
         }

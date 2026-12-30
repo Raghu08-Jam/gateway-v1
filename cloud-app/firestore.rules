@@ -1,19 +1,5 @@
 rules_version = '2';
 
-// Assumed Data Model:
-//   Collection apiKeys (ID: UUID) -> { id: string, ownerId: string, name: string, priority: string (LOW|NORMAL|HIGH), capacity: number, refillRate: number, enabled: bool, createdAt: string }
-//   Collection apiKeyHashes (ID: sha256 hex) -> server-only hashed policy lookup
-//   Collection buckets (ID: keyId UUID) -> server-only token bucket state
-//   Collection config (ID: 'shedding') -> { maxInFlight: number, latencyThresholdMs: number }
-//   Collection stats (ID: epochMinute string) -> { minute: number, timestamp: string, allowed: number, limited: number, shed: number, errors: number }
-//
-// Access Matrix:
-//   apiKeys/{keyId} -> get/list: owner (resource.data.ownerId == request.auth.uid) or admin; write: server only (false)
-//   apiKeyHashes/{sha256} -> read/write: server only (false)
-//   buckets/{keyId} -> read/write: server only (false)
-//   config/{docId} -> get/list: authenticated; write: server only (false)
-//   stats/{epochMinute} -> get/list: authenticated; write: server only (false)
-
 service cloud.firestore {
   match /databases/{database}/documents {
     function isAuthenticated() {

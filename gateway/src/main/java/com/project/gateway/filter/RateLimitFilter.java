@@ -12,10 +12,6 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.server.ServerWebExchange;
 import reactor.core.publisher.Mono;
 
-/**
- * Filter 3: Distributed atomic token bucket rate limiter backed by Redis Lua scripting.
- * Fails open when Redis is unreachable or exceeds the 100 ms timeout.
- */
 @Component
 public class RateLimitFilter implements GlobalFilter, Ordered {
 

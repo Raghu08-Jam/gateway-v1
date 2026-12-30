@@ -100,7 +100,7 @@ export default function Keys({ credentials }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // clipboard API unavailable
+
     }
   };
 

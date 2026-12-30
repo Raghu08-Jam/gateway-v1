@@ -29,7 +29,7 @@ async function adminRequest(path, credentials, options = {}) {
         message = data.error;
       }
     } catch {
-      // keep fallback message
+
     }
     throw new Error(message);
   }

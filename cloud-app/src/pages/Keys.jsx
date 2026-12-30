@@ -124,7 +124,7 @@ export default function Keys({ user, onSignIn }) {
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      // clipboard unavailable
+
     }
   };
 

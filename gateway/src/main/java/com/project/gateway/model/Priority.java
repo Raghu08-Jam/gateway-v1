@@ -1,8 +1,5 @@
 package com.project.gateway.model;
 
-/**
- * Server-assigned client priority controlling load-shedding thresholds.
- */
 public enum Priority {
     LOW(0.60),
     NORMAL(0.80),

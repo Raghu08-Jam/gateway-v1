@@ -42,7 +42,6 @@ class TrafficFiltersTest {
         var filter = new LoadSheddingFilter(loadShedder, statsService);
         var lowClient = new ApiClient("1", "low", Priority.LOW, 100, 10.0, true);
 
-        // Fill up to LOW limit (6 of 10)
         for (int i = 0; i < 6; i++) {
             assertThat(loadShedder.tryAcquire(Priority.LOW)).isTrue();
         }
@@ -56,7 +55,6 @@ class TrafficFiltersTest {
         verify(statsService).recordShed();
         verify(chain, never()).filter(shedExchange);
 
-        // Release slots and verify error path decrements counter
         for (int i = 0; i < 6; i++) {
             loadShedder.release();
         }
